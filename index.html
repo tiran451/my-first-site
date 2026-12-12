@@ -1,1 +1,502 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Артем — Кібербезпека | Сайт-візитка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-hover: rgba(20, 32, 58, 0.92);
+      --border-subtle: rgba(56, 189, 248, 0.16);
+      --border-glow: rgba(34, 211, 238, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-green: #10b981;
+      --accent-blue: #38bdf8;
+      --shadow-glow: 0 0 35px rgba(34, 211, 238, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Декоративна сітка та підсвічування фону */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb-1 {
+      top: -120px;
+      left: -120px;
+      background: var(--accent-cyan);
+    }
+
+    .orb-2 {
+      bottom: -140px;
+      right: -120px;
+      background: var(--accent-green);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Навігація */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      margin-bottom: 48px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.2); }
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Hero-блок */
+    .hero {
+      padding: 36px 0 48px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+      color: #041019;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    /* Секції */
+    section {
+      margin-top: 56px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-top: 4px;
+      letter-spacing: -0.015em;
+    }
+
+    /* Блок інтересів */
+    .about-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .about-card p {
+      color: var(--text-primary);
+      font-size: 1.02rem;
+      margin-bottom: 20px;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .topic-pill {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .topic-pill strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .topic-pill span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* 3 улюблені сайти для навчання */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .resource-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .resource-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .arrow {
+      font-size: 1.15rem;
+      color: var(--accent-cyan);
+      transition: transform 0.2s ease;
+    }
+
+    .resource-card:hover .arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .resource-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .resource-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .resource-link-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+    }
+
+    /* Футер */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="status-dot"></span>
+        <span>artem@sec-lab:~</span>
+      </div>
+      <nav>
+        <a href="#interests">Інтереси</a>
+        <a href="#learning">Навчання</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge">Учень 11 класу · Кібербезпека</div>
+        <h1>Привіт, я <span>Артем</span>.</h1>
+        <p class="hero-subtitle">
+          Навчаюся в 11 класі та захоплююся кібербезпекою: вивчаю, як працюють мережі,
+          аналізую вразливості та практикую навички захисту систем і даних.
+        </p>
+        <div class="hero-actions">
+          <a href="#learning" class="btn btn-primary">Мої сайти для навчання</a>
+          <a href="#interests" class="btn btn-secondary">Про мої інтереси</a>
+        </div>
+      </section>
+
+      <section id="interests">
+        <div class="section-header">
+          <div class="section-tag">// 01. Інтереси</div>
+          <h2>Чому мені цікава кібербезпека</h2>
+        </div>
+        <div class="about-card">
+          <p>
+            Мене приваблює поєднання логіки, технічної допитливості та практики. У кібербезпеці
+            важливо розуміти систему зсередини — від мережевих протоколів і операційних систем до
+            типових помилок у коді та конфігураціях.
+          </p>
+          <div class="topics-grid">
+            <div class="topic-pill">
+              <strong>Network &amp; OS</strong>
+              <span>Мережеві протоколи, Linux та основи адміністрування.</span>
+            </div>
+            <div class="topic-pill">
+              <strong>Web Security</strong>
+              <span>Як виникають вебвразливості та як їх усувати.</span>
+            </div>
+            <div class="topic-pill">
+              <strong>CTF &amp; Labs</strong>
+              <span>Практичні задачі, розбір сценаріїв і аналіз атак.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="learning">
+        <div class="section-header">
+          <div class="section-tag">// 02. Улюблені сайти</div>
+          <h2>3 платформи, на яких я навчаюся</h2>
+        </div>
+        <div class="resources-grid">
+          <a class="resource-card" href="https://tryhackme.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="resource-top">
+                <span class="resource-num">01 / LABS</span>
+                <span class="arrow">↗</span>
+              </div>
+              <h3>TryHackMe</h3>
+              <p>
+                Інтерактивні кімнати з покроковими поясненнями та віртуальними машинами — зручно для
+                системного освоєння базових і практичних тем.
+              </p>
+            </div>
+            <span class="resource-link-label">tryhackme.com</span>
+          </a>
+
+          <a class="resource-card" href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="resource-top">
+                <span class="resource-num">02 / WEB</span>
+                <span class="arrow">↗</span>
+              </div>
+              <h3>PortSwigger Web Security Academy</h3>
+              <p>
+                Ґрунтовні матеріали та практичні лабораторії з безпеки вебдодатків із чітким
+                поясненням причин і способів захисту.
+              </p>
+            </div>
+            <span class="resource-link-label">portswigger.net/web-security</span>
+          </a>
+
+          <a class="resource-card" href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="resource-top">
+                <span class="resource-num">03 / CLI</span>
+                <span class="arrow">↗</span>
+              </div>
+              <h3>OverTheWire</h3>
+              <p>
+                Класичні wargames-завдання в терміналі, які допомагають впевнено працювати в командному
+                рядку Linux та мислити аналітично.
+              </p>
+            </div>
+            <span class="resource-link-label">overthewire.org/wargames</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Артем · 11 клас · Кібербезпека</span>
+      <span>Створено на HTML &amp; CSS</span>
+    </footer>
+  </div>
+</body>
+</html>
 
